@@ -16,12 +16,20 @@
 - How to reach me out? **angadbirsingh77@gmail.com**
 
 - Fun fact **I think my jokes are funny**
+<br>
 
-  <br>
+<div align="center">
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/arpitsehal/arpitsehal/output/github-contribution-grid-snake-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/arpitsehal/arpitsehal/output/github-contribution-grid-snake.svg">
+  <img alt="contribution grid snake animation" src="https://raw.githubusercontent.com/arpitsehal/arpitsehal/output/github-contribution-grid-snake.svg" width="100%"/>
+</picture>
 
+</div>
 
 <br>
+
 
 <h3 align="left">Connect with me:</h3>
 <p align="left">
