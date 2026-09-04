@@ -18,4 +18,8 @@
 - Fun fact **I think my jokes are funny**
 <br>
 
+<div align="center">
+<img src="https://skillicons.dev/icons?i=cpp,py,js,react,nodejs,express,mongodb,mysql,supabase,firebase,electron,git,github,vscode&theme=dark" />
+
+<br>
 
