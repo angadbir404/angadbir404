@@ -1,8 +1,3 @@
-<div align="center">
-
-<img width="100%" alt="Angadbir Singh" src="https://capsule-render.vercel.app/api?type=waving&color=0:042f2e,50:0f766e,100:1e3a8a&height=220&text=Angadbir%20Singh&fontColor=ccfbf1&fontSize=60&fontAlignY=36&animation=fadeIn" />
-
-<img alt="What I do" src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=20&color=2DD4BF&center=true&vCenter=true&width=600&lines=Full+Stack+Developer;UI%2FUX+Designer;Linux+and+DevOps;C%23+and+.NET" />
 
 ## The city I built this year
 
