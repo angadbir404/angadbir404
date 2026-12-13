@@ -1,23 +1,27 @@
-<h1 align="center">Hi , I'm Angad</h1>
-<h3 align="center">A passionate developer and designer from India</h3>
+<a href="https://www.gitskins.com/github-profile-readme-generator?utm_source=github_readme&amp;utm_medium=readme&amp;utm_campaign=header_image&amp;utm_content=angadbir404"><picture>
+  <source media="(prefers-color-scheme: light)" srcset="https://www.gitskins.com/api/section/metro-map?username=angadbir404&mode=light&v=2026-11-11" />
+  <img src="https://www.gitskins.com/api/section/metro-map?username=angadbir404&mode=dark&v=2026-11-11" width="100%" alt="Angadbir Singh's repositories as a metro map, one line per language" />
+</picture></a>
 
-- I’m currently working in [Expense Tracker in C#](https://github.com/angadbir404/ExpenseTracker.git)
+<sub>Every line is a language I write; every stop is one of my projects.</sub>
 
-- I’m currently learning **.NET & C#**
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="https://www.gitskins.com/api/section/metro-about?username=angadbir404&mode=light&v=2026-11-11" />
+  <img src="https://www.gitskins.com/api/section/metro-about?username=angadbir404&mode=dark&v=2026-11-11" width="100%" alt="About Angadbir Singh: Full Stack Developer | UI/UX Designer | Linux | DevOps | C# | .NET" />
+</picture>
 
-- I’m looking to collaborate on **UI/UX & MERN Projects**
+<a href="https://github.com/angadbir404/Compiler-Visualiser"><picture><source media="(prefers-color-scheme: light)" srcset="https://www.gitskins.com/api/section/metro-card?username=angadbir404&i=0&r=Compiler-Visualiser&mode=light&v=2026-11-11" /><img src="https://www.gitskins.com/api/section/metro-card?username=angadbir404&i=0&r=Compiler-Visualiser&mode=dark&v=2026-11-11" width="49%" alt="Compiler-Visualiser: Compiler Steps Visualiser" /></picture></a> <a href="https://github.com/angadbir404/numi-ui-react-spa"><picture><source media="(prefers-color-scheme: light)" srcset="https://www.gitskins.com/api/section/metro-card?username=angadbir404&i=1&r=numi-ui-react-spa&mode=light&v=2026-11-11" /><img src="https://www.gitskins.com/api/section/metro-card?username=angadbir404&i=1&r=numi-ui-react-spa&mode=dark&v=2026-11-11" width="49%" alt="numi-ui-react-spa: NUMI UI " /></picture></a>
 
-- I’m looking for help with **Blockchain Technology**
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="https://www.gitskins.com/api/section/metro-stack?username=angadbir404&mode=light&v=2026-11-11" />
+  <img src="https://www.gitskins.com/api/section/metro-stack?username=angadbir404&mode=dark&v=2026-11-11" width="100%" alt="Languages: JavaScript, HTML, CSS, Python, Dockerfile, HCL" />
+</picture>
 
-- Ask me about **my side quests**
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="https://www.gitskins.com/api/section/metro-log?username=angadbir404&mode=light&v=2026-11-11" />
+  <img src="https://www.gitskins.com/api/section/metro-log?username=angadbir404&mode=dark&v=2026-11-11" width="100%" alt="The last 26 weeks of contributions, the streak and the year" />
+</picture>
 
-- How to reach me out? **angadbirsingh77@gmail.com**
+<a href="https://github.com/angadbir404">GitHub</a>
 
-- Fun fact **I think my jokes are funny**
-<br>
-
-<div align="center">
-<img src="https://skillicons.dev/icons?i=cpp,py,js,react,nodejs,express,mongodb,mysql,supabase,firebase,electron,git,github,vscode&theme=dark" />
-
-<br>
-
+<sub>Commit Metro · every line is a language, every stop a project · made with <a href="https://www.gitskins.com/github-profile-readme-generator?utm_source=github_readme&amp;utm_medium=readme&amp;utm_campaign=footer&amp;utm_content=angadbir404">GitSkins</a></sub>
