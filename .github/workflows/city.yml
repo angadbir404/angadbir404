@@ -1,0 +1,121 @@
+name: Build my city
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 0 * * *"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Draw the city and write the README
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_USER: ${{ github.repository_owner }}
+        run: |
+          python3 - <<'PY'
+          import json, os, random, urllib.request
+
+          user = os.environ["GH_USER"]
+          query = "query($u:String!){user(login:$u){contributionsCollection{contributionCalendar{totalContributions weeks{contributionDays{contributionCount weekday}}}}}}"
+          req = urllib.request.Request(
+              "https://api.github.com/graphql",
+              json.dumps({"query": query, "variables": {"u": user}}).encode(),
+              {"Authorization": "bearer " + os.environ["GH_TOKEN"]})
+          cal = json.load(urllib.request.urlopen(req))["data"]["user"]["contributionsCollection"]["contributionCalendar"]
+          weeks = cal["weeks"]
+          counts = [d["contributionCount"] for w in weeks for d in w["contributionDays"]]
+          peak = max(counts) or 1
+          random.seed(404)
+
+          def poly(points, fill):
+              return '<polygon points="%s" fill="%s"/>' % (" ".join("%.1f,%.1f" % p for p in points), fill)
+
+          s = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" font-family="Segoe UI,Arial,sans-serif">',
+               '<style>.b{transform-box:fill-box;transform-origin:50% 100%;animation:rise 1.4s cubic-bezier(.2,.9,.3,1.3) both}'
+               '@keyframes rise{from{transform:scaleY(0)}}.s{animation:blink 3s infinite}@keyframes blink{50%{opacity:.15}}'
+               '@media (prefers-reduced-motion:reduce){.b,.s{animation:none}}</style>',
+               '<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#020617"/>'
+               '<stop offset="1" stop-color="#0f3d3a"/></linearGradient></defs>',
+               '<rect width="960" height="540" rx="18" fill="url(#sky)"/>']
+
+          for _ in range(70):
+              s.append('<circle class="s" cx="%d" cy="%d" r="%.1f" fill="#fff" style="animation-delay:-%.1fs"/>'
+                       % (random.randint(10, 950), random.randint(10, 260), random.uniform(.5, 1.6), random.random() * 3))
+          s.append('<circle cx="880" cy="70" r="30" fill="#fef9c3"/><circle cx="868" cy="62" r="27" fill="#04101f"/>')
+
+          cells = sorted(((i, d["weekday"], d["contributionCount"]) for i, w in enumerate(weeks) for d in w["contributionDays"]),
+                         key=lambda c: (c[0] + c[1], c[0]))
+          for w, d, n in cells:
+              x, y = 135 + (w - d) * 15, 150 + (w + d) * 6
+              s.append(poly([(x, y - 6), (x + 14, y), (x, y + 6), (x - 14, y)], "#134e4a"))
+              if not n:
+                  continue
+              h = 14 + 100 * (n / peak) ** .7
+              top = y - h
+              s.append('<g class="b" style="animation-delay:%.2fs">' % (w * .04))
+              s.append(poly([(x - 11, y), (x, y + 5), (x, top + 5), (x - 11, top)], "#0f766e"))
+              s.append(poly([(x, y + 5), (x + 11, y), (x + 11, top), (x, top + 5)], "#115e59"))
+              s.append(poly([(x, top - 5), (x + 11, top), (x, top + 5), (x - 11, top)], "#5eead4"))
+              for k in range(int((h - 8) // 11)):
+                  wy = top + 10 + k * 11
+                  for wx, slope in ((x - 8, 2), (x + 4, -2)):
+                      if random.random() < .6:
+                          s.append('<path class="s" d="M%d %.1fl4 %dv4l-4 %dz" fill="#fde68a" style="animation-delay:-%.1fs"/>'
+                                   % (wx, wy, slope, -slope, random.random() * 3))
+              s.append('</g>')
+
+          # traffic along the front street
+          n_weeks = len(weeks) - 1
+          road = "M%d %d L%d %d" % (135 - 7 * 15, 150 + 7 * 6, 135 + (n_weeks - 7) * 15, 150 + (n_weeks + 7) * 6)
+          for i, colour in enumerate(["#f87171", "#fde047", "#60a5fa"]):
+              s.append('<circle r="4" fill="%s"><animateMotion dur="14s" begin="-%ds" repeatCount="indefinite" path="%s"/></circle>'
+                       % (colour, i * 5, road))
+
+          s.append('<g fill="#ccfbf1" text-anchor="end"><text x="820" y="62" font-size="30" font-weight="700">Angadbir City</text>'
+                   '<text x="820" y="90" font-size="16" fill="#5eead4">%d contributions, %d active days</text>'
+                   '<text x="820" y="112" font-size="16" fill="#5eead4">tallest tower: %d in one day</text></g></svg>'
+                   % (cal["totalContributions"], sum(1 for c in counts if c), max(counts)))
+
+          os.makedirs("assets", exist_ok=True)
+          open("assets/city.svg", "w").write("".join(s))
+
+          wave = "https://capsule-render.vercel.app/api?type=waving&color=0:042f2e,50:0f766e,100:1e3a8a"
+          readme = f'''<div align="center">
+
+          <img width="100%" alt="Angadbir Singh" src="{wave}&height=220&text=Angadbir%20Singh&fontColor=ccfbf1&fontSize=60&fontAlignY=36&animation=fadeIn" />
+
+          <img alt="What I do" src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=20&color=2DD4BF&center=true&vCenter=true&width=600&lines=Full+Stack+Developer;UI%2FUX+Designer;Linux+and+DevOps;C%23+and+.NET" />
+
+          ## The city I built this year
+
+          <img width="100%" alt="Animated city of my contributions" src="./assets/city.svg" />
+
+          ## Landmarks
+
+          [**CLASIPHI**](https://clasiphi.vercel.app) · [**Compiler Visualiser**](https://github.com/{user}/Compiler-Visualiser) · [**NUMI UI**](https://github.com/{user}/numi-ui-react-spa)
+
+          ## Toolbox
+
+          <img alt="Tools" src="https://skillicons.dev/icons?i=js,html,css,react,nodejs,express,mongodb,py,flask,cs,dotnet,linux,git,github,aws,jenkins,figma&perline=9" />
+
+          <img width="100%" alt="" src="{wave}&height=120&section=footer" />
+
+          </div>
+          '''
+          open("README.md", "w").write(readme)
+          PY
+
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md assets/city.svg
+          git diff --cached --quiet || git commit -m "Update my city"
+          git push
